@@ -1,0 +1,12 @@
+<% flash.each do |key, value| %>
+  <% alert_class = case key
+    when 'notice' then 'alert-info'
+    when 'success' then 'alert-success'
+    when 'error', 'alert' then 'alert-danger'
+    else 'alert-warning'
+  end %>
+  <div class="alert <%= alert_class %> alert-dismissible fade show" role="alert">
+    <%= value %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
